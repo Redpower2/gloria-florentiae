@@ -7,7 +7,7 @@ configuration:
   analytics:
     provider: plausible
   locale: en-US
-  baseUrl: redpower2.github.io
+  baseUrl: redpower2.github.io/gloria-florentiae
   ignorePatterns:
     - private
     - templates
