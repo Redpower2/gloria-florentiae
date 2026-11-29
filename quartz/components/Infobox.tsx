@@ -64,37 +64,37 @@ const Infobox: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
       : []
 
   return (
-    <aside class="infobox-panel" aria-label={`Infobox${title ? `: ${title}` : ""}`}>
-      <div class="infobox-card">
-        {data.supertitle && <div class="infobox-supertitle">{data.supertitle}</div>}
-        {title && <div class="infobox-title">{title}</div>}
-        {data.subtitle && <div class="infobox-subtitle">{data.subtitle}</div>}
+    <aside class="gf-infobox-panel" aria-label={`Infobox${title ? `: ${title}` : ""}`}>
+      <div class="gf-infobox-card">
+        {data.supertitle && <div class="gf-infobox-supertitle">{data.supertitle}</div>}
+        {title && <div class="gf-infobox-title">{title}</div>}
+        {data.subtitle && <div class="gf-infobox-subtitle">{data.subtitle}</div>}
 
         {images.map((entry, index) => (
-          <figure class="infobox-image" key={`${entry.image}-${index}`}>
+          <figure class="gf-infobox-image" key={`${entry.image}-${index}`}>
             <img
               src={imageSource(entry.image!, fileData.slug ?? "index")}
               alt={entry.caption || entry.label || title}
               loading="lazy"
             />
-            {entry.caption && <figcaption class="infobox-caption">{entry.caption}</figcaption>}
-            {!entry.caption && entry.label && <figcaption class="infobox-caption">{entry.label}</figcaption>}
+            {entry.caption && <figcaption class="gf-infobox-caption">{entry.caption}</figcaption>}
+            {!entry.caption && entry.label && <figcaption class="gf-infobox-caption">{entry.label}</figcaption>}
           </figure>
         ))}
 
         {Array.isArray(data.fields) && data.fields.length > 0 && (
-          <div class="infobox-fields">
+          <div class="gf-infobox-fields">
             {data.fields.map((field, index) => {
               if (!isRecord(field)) return null
               if (typeof field.section === "string") {
-                return <div class="infobox-section" key={`section-${index}`}>{field.section}</div>
+                return <div class="gf-infobox-section" key={`section-${index}`}>{field.section}</div>
               }
               const entries = Object.entries(field)
               if (entries.length === 0) return null
               return entries.map(([label, value]) => (
-                <div class="infobox-row" key={`${index}-${label}`}>
-                  <div class="infobox-label">{label}</div>
-                  <div class="infobox-value">{displayValue(value)}</div>
+                <div class="gf-infobox-row" key={`${index}-${label}`}>
+                  <div class="gf-infobox-label">{label}</div>
+                  <div class="gf-infobox-value">{displayValue(value)}</div>
                 </div>
               ))
             })}
@@ -102,8 +102,8 @@ const Infobox: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
         )}
 
         {data.showTags && tags.length > 0 && (
-          <div class="infobox-tags">
-            {tags.map((tag) => <span class="infobox-tag" key={tag}>{tag}</span>)}
+          <div class="gf-infobox-tags">
+            {tags.map((tag) => <span class="gf-infobox-tag" key={tag}>{tag}</span>)}
           </div>
         )}
       </div>
@@ -112,7 +112,7 @@ const Infobox: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
 }
 
 Infobox.css = `
-.infobox-panel {
+.gf-infobox-panel {
   width: 100%;
   max-width: 300px;
   margin: 0 0 1rem;
@@ -120,35 +120,35 @@ Infobox.css = `
   font-size: 0.9rem;
   line-height: 1.5;
 }
-.infobox-card {
+.gf-infobox-card {
   width: 100%;
   overflow: hidden;
   border: 1px solid var(--lightgray);
   border-radius: 10px;
   background: var(--light);
 }
-.infobox-supertitle,
-.infobox-subtitle {
+.gf-infobox-supertitle,
+.gf-infobox-subtitle {
   padding: 0.55rem 0.8rem;
   color: var(--darkgray);
   text-align: center;
   font-style: italic;
   border-bottom: 1px solid var(--lightgray);
 }
-.infobox-title {
+.gf-infobox-title {
   padding: 0.7rem 0.8rem;
   text-align: center;
   font-size: 1.15rem;
   font-weight: 700;
   border-bottom: 1px solid var(--lightgray);
 }
-.infobox-image {
+.gf-infobox-image {
   margin: 0;
   padding: 0.75rem;
   text-align: center;
   border-bottom: 1px solid var(--lightgray);
 }
-.infobox-image img {
+.gf-infobox-image img {
   display: block;
   max-width: 100%;
   max-height: 360px;
@@ -158,13 +158,13 @@ Infobox.css = `
   border-radius: 5px;
   object-fit: contain;
 }
-.infobox-caption {
+.gf-infobox-caption {
   margin-top: 0.4rem;
   color: var(--darkgray);
   font-size: 0.82rem;
   font-style: italic;
 }
-.infobox-section {
+.gf-infobox-section {
   padding: 0.4rem 0.7rem;
   background: var(--lightgray);
   color: var(--darkgray);
@@ -174,36 +174,36 @@ Infobox.css = `
   font-size: 0.76rem;
   font-weight: 700;
 }
-.infobox-row {
+.gf-infobox-row {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: 0.55rem;
   padding: 0.5rem 0.7rem;
   border-top: 1px solid var(--lightgray);
 }
-.infobox-label {
+.gf-infobox-label {
   font-weight: 650;
   overflow-wrap: anywhere;
 }
-.infobox-value {
+.gf-infobox-value {
   text-align: right;
   overflow-wrap: anywhere;
 }
-.infobox-tags {
+.gf-infobox-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
   padding: 0.65rem;
   border-top: 1px solid var(--lightgray);
 }
-.infobox-tag {
+.gf-infobox-tag {
   padding: 0.12rem 0.5rem;
   border-radius: 999px;
   background: var(--highlight);
   font-size: 0.8rem;
 }
 @media (max-width: 800px) {
-  .infobox-panel { max-width: none; }
+  .gf-infobox-panel { max-width: none; }
 }
 `
 
