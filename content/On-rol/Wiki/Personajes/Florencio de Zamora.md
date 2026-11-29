@@ -1,7 +1,22 @@
 ---
 publish: true
 created: 2026-11-28T14:04:12.802Z
-modified: 2026-11-29T03:20:50.351Z
+modified: 2026-11-29T03:27:49.059Z
+published: 2026-11-29T03:27:49.059Z
+infobox:
+  title: Florencio de Zamora
+  fields:
+    - section: Información Personal
+    - Género: Masculino
+    - Nacimiento: 7 de diciembre de 1856
+    - Clan: Casa de Zamora
+    - Estado: Muerto
+  images:
+    - label: ""
+      image: PICA.jpg
+      caption: ""
+  showTags: false
+  supertitle: Padre de Hispania
 ---
 
 **Florencio de Zamora**, también conocido como **Florencio Gonzalo** fue un erudito, teólogo y el fundador de la [[Iglesia Florencista]] y presbítero de la antigua provincia de Hispania (actualmente el [[Principado de Nueva Castilla]]) que nació dentro de la hoy conocida como Ciudad Capital de [[Florencia]] en honor a él, pero que en su momento era apenas una tierra desierta con chozas. Fue la figura religiosa más importante de la historia de Nueva Castilla, rompiendo en cisma con la Iglesia Católica con los cuales ya llegaban décadas incomunicados, pero la división se empeoró con las reformas teológicas de Florencio y sus seguidores.
