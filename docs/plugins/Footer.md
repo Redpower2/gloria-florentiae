@@ -5,7 +5,7 @@ tags:
   - plugin/component
 image:
 repository: "[quartz-community/footer](https://github.com/quartz-community/footer)"
-enabled: true
+enabled: false
 required: false
 ---
 

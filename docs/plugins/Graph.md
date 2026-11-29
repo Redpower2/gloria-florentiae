@@ -5,7 +5,7 @@ tags:
   - plugin/component
 image:
 repository: "[quartz-community/graph](https://github.com/quartz-community/graph)"
-enabled: true
+enabled: false
 required: false
 ---
 
