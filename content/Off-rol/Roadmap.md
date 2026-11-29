@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-08-07T12:08:07.467Z
-modified: 2026-11-29T03:49:06.799Z
-published: 2026-11-29T03:49:06.799Z
+modified: 2026-11-29T03:52:16.684Z
+published: 2026-11-29T03:52:16.684Z
 ---
 
 - Fecha estimada de beta cerrada: Postergado
