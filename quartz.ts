@@ -9,14 +9,15 @@ export default config
 const baseLayout = await loadQuartzLayout()
 const layout = await loadQuartzLayout({
   defaults: {
-    beforeBody: [
-      MobileOnly(Infobox()),
-      ...(baseLayout.defaults.beforeBody ?? []),
-    ],
     right: [
       DesktopOnly(Infobox()),
       ...(baseLayout.defaults.right ?? []),
     ],
+  },
+  byPageType: {
+    content: {
+      pageBody: MobileOnly(Infobox()),
+    },
   },
 })
 

@@ -21,6 +21,7 @@ import { ProcessedContent, defaultProcessedContent } from "../vfile"
 import { write } from "../emitters/helpers"
 import { BuildCtx, trieFromAllFiles } from "../../util/ctx"
 import { StaticResources } from "../../util/resources"
+import { Fragment, h } from "preact"
 import { render } from "preact-render-to-string"
 import { fromHtml } from "hast-util-from-html"
 import { Root as HtmlRoot } from "hast"
@@ -47,11 +48,23 @@ export function resolveLayout(
   const overrides = byPageType[pageType.layout] ?? {}
   // Frame priority: config override > page type declaration > default
   const frame = overrides.frame ?? pageType.frame ?? "default"
+  const originalPageBody = pageType.body(undefined)
+  const pageBodyAddon = overrides.pageBody
+  const pageBody: QuartzComponent = pageBodyAddon
+    ? (props) =>
+        h(
+          Fragment,
+          null,
+          h(pageBodyAddon, props),
+          h(originalPageBody, props),
+        )
+    : originalPageBody
+
   return {
     head: overrides.head ?? sharedDefaults.head!,
     header: overrides.header ?? sharedDefaults.header ?? [],
     beforeBody: overrides.beforeBody ?? sharedDefaults.beforeBody ?? [],
-    pageBody: pageType.body(undefined),
+    pageBody,
     afterBody: overrides.afterBody ?? sharedDefaults.afterBody ?? [],
     left: overrides.left ?? sharedDefaults.left ?? [],
     right: overrides.right ?? sharedDefaults.right ?? [],
