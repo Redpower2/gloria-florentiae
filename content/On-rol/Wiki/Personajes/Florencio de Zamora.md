@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-29T11:41:43.112Z
-modified: 2026-11-29T11:46:10.520Z
-published: 2026-11-29T11:46:10.520Z
+modified: 2026-11-29T12:12:05.154Z
+published: 2026-11-29T12:12:05.154Z
 infobox:
   title: Florencio de Zamora
   fields:
@@ -19,7 +19,7 @@ infobox:
   supertitle: Padre de Hispania
 ---
 
-**Florencio de Zamora**, también conocido como **Florencio Gonzalo** fue un erudito, teólogo y el fundador de la [[Iglesia Florencista]], también ejerció de presbítero en la antigua provincia de Hispania (actualmente el [[Principado de Nueva Castilla]]) que nació dentro de la hoy conocida como Ciudad Capital de [[Florencia]] en honor a él, pero que en su momento era apenas una tierra desierta con chozas. Fue la figura religiosa más importante de la historia de Nueva Castilla, rompiendo en cisma con la Iglesia Católica con los cuales ya llegaban décadas incomunicados, pero la división se empeoró con las reformas teológicas de Florencio y sus seguidores.
+**Florencio de Zamora**, también conocido como **Florencio Gonzalo** fue un erudito, teólogo y el fundador de la [[Iglesia Florencista]], ejerció de presbítero en la antigua provincia de Hispania (actualmente el [[Principado de Nueva Castilla]]) que nació dentro de la hoy conocida como Ciudad Capital de [[Florencia]] en honor a él, pero que en su momento era apenas una tierra desierta con chozas. Fue la figura religiosa más importante de la historia de Nueva Castilla, rompiendo en cisma con la Iglesia Católica con los cuales ya llegaban décadas incomunicados, pero la división se empeoró con las reformas teológicas de Florencio y sus seguidores.
 
 Gracias a él, la identidad de los habitantes de Nueva Castilla se redefinió, dejaron de tener aquella expectativa de ser nuevos españoles y pasaron a proclamarse a sí mismos florencianos, y cualquier confusión con el gentilicio oficial designado por el [[Imperio Shi|Imperio]], **«neocastellanos»**, es rechazada tajantemente.
 
