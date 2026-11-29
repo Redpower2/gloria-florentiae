@@ -1,0 +1,210 @@
+import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
+import { pathToRoot } from "../util/path"
+
+type InfoboxImage = {
+  label?: string
+  image?: string
+  caption?: string
+}
+
+type InfoboxData = {
+  title?: string
+  supertitle?: string
+  subtitle?: string
+  fields?: Array<Record<string, unknown>>
+  images?: InfoboxImage[]
+  image?: string
+  caption?: string
+  tags?: string[]
+  showTags?: boolean
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value)
+}
+
+function displayValue(value: unknown): string {
+  if (value === null || value === undefined) return ""
+  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+    return String(value)
+  }
+  if (Array.isArray(value)) return value.map(displayValue).filter(Boolean).join(", ")
+  return JSON.stringify(value)
+}
+
+function imageSource(value: string, slug: string): string {
+  const trimmed = value.trim()
+  const wikiLink = trimmed.match(/^!?\[\[([^\]|]+)(?:\|[^\]]*)?\]\]$/)
+  const markdownImage = trimmed.match(/^!?\[[^\]]*\]\(([^)]+)\)$/)
+  const source = (wikiLink?.[1] ?? markdownImage?.[1] ?? trimmed).trim()
+
+  if (/^(https?:|data:|blob:)/i.test(source)) return source
+
+  // Obsidian resolves vault-relative image paths. Quartz copies content assets
+  // preserving their path under content/, so resolve these from the site root.
+  const clean = source.replace(/^\/+/, "").replace(/^\.\//, "")
+  return encodeURI(`${pathToRoot(slug)}${clean}`)
+}
+
+const Infobox: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
+  const raw = fileData.frontmatter?.infobox
+  if (!isRecord(raw)) return null
+
+  const data = raw as InfoboxData
+  const title = data.title ?? displayValue(fileData.frontmatter?.title)
+  const images: InfoboxImage[] = Array.isArray(data.images)
+    ? data.images.filter((entry): entry is InfoboxImage => isRecord(entry) && typeof entry.image === "string")
+    : typeof data.image === "string"
+      ? [{ image: data.image, caption: data.caption }]
+      : []
+  const tags = Array.isArray(data.tags)
+    ? data.tags.map(displayValue).filter(Boolean)
+    : Array.isArray(fileData.frontmatter?.tags)
+      ? fileData.frontmatter.tags.map(displayValue).filter(Boolean)
+      : []
+
+  return (
+    <aside class="infobox-panel" aria-label={`Infobox${title ? `: ${title}` : ""}`}>
+      <div class="infobox-card">
+        {data.supertitle && <div class="infobox-supertitle">{data.supertitle}</div>}
+        {title && <div class="infobox-title">{title}</div>}
+        {data.subtitle && <div class="infobox-subtitle">{data.subtitle}</div>}
+
+        {images.map((entry, index) => (
+          <figure class="infobox-image" key={`${entry.image}-${index}`}>
+            <img
+              src={imageSource(entry.image!, fileData.slug ?? "index")}
+              alt={entry.caption || entry.label || title}
+              loading="lazy"
+            />
+            {entry.caption && <figcaption class="infobox-caption">{entry.caption}</figcaption>}
+            {!entry.caption && entry.label && <figcaption class="infobox-caption">{entry.label}</figcaption>}
+          </figure>
+        ))}
+
+        {Array.isArray(data.fields) && data.fields.length > 0 && (
+          <div class="infobox-fields">
+            {data.fields.map((field, index) => {
+              if (!isRecord(field)) return null
+              if (typeof field.section === "string") {
+                return <div class="infobox-section" key={`section-${index}`}>{field.section}</div>
+              }
+              const entries = Object.entries(field)
+              if (entries.length === 0) return null
+              return entries.map(([label, value]) => (
+                <div class="infobox-row" key={`${index}-${label}`}>
+                  <div class="infobox-label">{label}</div>
+                  <div class="infobox-value">{displayValue(value)}</div>
+                </div>
+              ))
+            })}
+          </div>
+        )}
+
+        {data.showTags && tags.length > 0 && (
+          <div class="infobox-tags">
+            {tags.map((tag) => <span class="infobox-tag" key={tag}>{tag}</span>)}
+          </div>
+        )}
+      </div>
+    </aside>
+  )
+}
+
+Infobox.css = `
+.infobox-panel {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 0 1rem;
+  color: var(--dark);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.infobox-card {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--lightgray);
+  border-radius: 10px;
+  background: var(--light);
+}
+.infobox-supertitle,
+.infobox-subtitle {
+  padding: 0.55rem 0.8rem;
+  color: var(--darkgray);
+  text-align: center;
+  font-style: italic;
+  border-bottom: 1px solid var(--lightgray);
+}
+.infobox-title {
+  padding: 0.7rem 0.8rem;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--lightgray);
+}
+.infobox-image {
+  margin: 0;
+  padding: 0.75rem;
+  text-align: center;
+  border-bottom: 1px solid var(--lightgray);
+}
+.infobox-image img {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 5px;
+  object-fit: contain;
+}
+.infobox-caption {
+  margin-top: 0.4rem;
+  color: var(--darkgray);
+  font-size: 0.82rem;
+  font-style: italic;
+}
+.infobox-section {
+  padding: 0.4rem 0.7rem;
+  background: var(--lightgray);
+  color: var(--darkgray);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.infobox-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 0.55rem;
+  padding: 0.5rem 0.7rem;
+  border-top: 1px solid var(--lightgray);
+}
+.infobox-label {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.infobox-value {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.infobox-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.65rem;
+  border-top: 1px solid var(--lightgray);
+}
+.infobox-tag {
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: var(--highlight);
+  font-size: 0.8rem;
+}
+@media (max-width: 800px) {
+  .infobox-panel { max-width: none; }
+}
+`
+
+export default (() => Infobox) satisfies QuartzComponentConstructor
