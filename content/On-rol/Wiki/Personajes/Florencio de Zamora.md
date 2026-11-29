@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-28T14:04:12.802Z
-modified: 2026-11-29T04:22:16.933Z
-published: 2026-11-29T04:22:16.933Z
+modified: 2026-11-29T05:17:54.919Z
+published: 2026-11-29T05:17:54.919Z
 infobox:
   title: Florencio de Zamora
   fields:
@@ -46,7 +46,7 @@ Entre otras diferencias doctrinales con la iglesia católica se pueden nombrar:
 - La ausencia del celibato en el sacerdocio, alegando que no era una práctica común en los primeros siglos y que Pedro estaba casado, por lo que no era incompatible con la fe católica. \[Hispania IV]
 - En una respuesta en contra de textos que veía demasiado dualistas y estaban surgiendo en la soledad del aislamiento global, elaboró una teología sobre el cuerpo, afirmando, a consecuencia de que la eucaristía no tiene anatomía humana en el pan, que el cuerpo humano no se limita a la «carne natural» (biología) si no que tiene una relación misteriosa con la ontología del ser humano, enfatizando sobre su unidad con el alma y que Cristo Jesús tuvo cuerpo y alma desde antes de la encarnación, solo que fue encarnado de forma «natural» en el vientre de María. \[Contra los desorientados]
 - No estaba a favor de la confesión privada. Pues, no solo parecía ser un consuelo fácil al pecador, que podía arrepentirse de forma falsa y seguir cometiendo maldades, y él no negaba que eso ya era a consciencia de él, saber que mentirle a Dios es un pecado mortal y que no se salvaría del infierno, pero que un pecador en la comunidad era un problema serio que no se podía ignorar. Bajo la premisa de que el que come eucaristía forma parte del Cuerpo de Cristo, un pecador no es tan solo un pobre hermano que no sabe lo que está haciendo, si no una infección en este Cuerpo que debe ser corregida a través de la penitencia pública, tal como se hacía antiguamente. \[Hispania X]
-- El bautismo en Nueva Castilla debe ser siempre con agua corriente y por inmersión total imitando el bautismo del Señor en el Río Jordán, practicándose en el [[Río García]] al norte del [[Monasterio San Cristóbal]] en una ceremonia larga de aproximadamente 2 horas. \[Hispania I]
+- El bautismo en Nueva Castilla debe ser siempre con agua corriente y por inmersión total imitando el bautismo del Señor en el Río Jordán, practicándose en el [[Rio Garcia]] al norte del [[Monasterio San Cristobal]] en una ceremonia larga de aproximadamente 2 horas. \[Hispania I]
 
 Cabe resaltar que sus intuiciones fueron divisivas incluso dentro de su familia, que no respaldaban al principio varios de sus escritos partiendo desde las premisas católicas ortodoxas, pero que hoy son incuestionables dentro del marco florencista.
 
@@ -60,7 +60,7 @@ Florencio decidió entonces, emprender viaje hacía la capital imperial buscando
 
 Fue una audiencia prolongada fuera de lo normal, el traductor no daba más, estaba asustado de hecho, no sabía si traducir lo que decía Florencio porque ponía en riesgo su propia vida y Florencio lo corría por eso, no lo dejaba traducir mal. El emperador quedó indignado ante todo lo que escuchó. Pero, a la vez, sorprendido. Porque Florencio no fue simplemente a atacar su legitimidad, si no que le dió argumentos serios sobre su propia familia y lo fue a confrontar con una valentía que ninguno de sus cortesanos había demostrado tener. Entonces le preguntó de forma retórica si el problema era que no le habían dado el principado a él, lo cuál Florencio negó, y considero que lo más justo sería un concurso sobre candidatos de sangre española, lo cuál, Zhen aceptó. También le reconoció que le haya puesto los puntos al traductor. Eso de hecho, fue lo que cambió su perspectiva sobre Florencio.
 
-Para cuando vuelve a su tierra, nota que la guarnición que había sido ordenada previamente fue removida. La gente estaba aturdida por los cambios tan repentinos entre aquellas semanas, no entendían que estaba pasando. El príncipe también se fue sin decir una palabra, y Florencio fue el encargado de dar las noticias sobre la decisión de Zhen III, inaugurando el concurso dentro de la iglesia después de la misa de la anunciación, quedando como el primer Príncipe Shi [[Aquiles de Borbón-Hispania|Aquiles]], de la casa Borbón-Hispania, seleccionado por su continuidad con la Casa Borbón europea.
+Para cuando vuelve a su tierra, nota que la guarnición que había sido ordenada previamente fue removida. La gente estaba aturdida por los cambios tan repentinos entre aquellas semanas, no entendían que estaba pasando. El príncipe también se fue sin decir una palabra, y Florencio fue el encargado de dar las noticias sobre la decisión de Zhen III, inaugurando el concurso dentro de la iglesia después de la misa de la anunciación, quedando como el primer Príncipe Shi [[Aquiles de Borbon-Hispania|Aquiles]], de la casa Borbón-Hispania, seleccionado por su continuidad con la Casa Borbón europea.
 
 La gente estaba contenta, celebrando, a partir de ese momento, Florencio se convirtió en el héroe de su gente, llegando a llenar la función del anterior sacerdote que siguió trabajando junto a él pero reconocía que no podía hacer nada respecto a esto.
 

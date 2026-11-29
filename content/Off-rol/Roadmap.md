@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-08-07T12:08:07.467Z
-modified: 2026-11-29T04:14:27.038Z
-published: 2026-11-29T04:14:27.038Z
+modified: 2026-11-29T04:36:05.912Z
+published: 2026-11-29T04:36:05.912Z
 ---
 
 [[Notas del proyecto|> Notas del proyecto <]]
