@@ -1,8 +1,8 @@
 ---
 publish: true
-created: 2026-11-29T11:41:43.112Z
-modified: 2026-11-29T11:46:10.520Z
-published: 2026-11-29T11:46:10.520Z
+created: 2026-11-28T14:04:12.802Z
+modified: 2026-11-29T05:17:54.919Z
+published: 2026-11-29T05:17:54.919Z
 infobox:
   title: Florencio de Zamora
   fields:
@@ -19,7 +19,7 @@ infobox:
   supertitle: Padre de Hispania
 ---
 
-**Florencio de Zamora**, también conocido como **Florencio Gonzalo** fue un erudito, teólogo y el fundador de la [[Iglesia Florencista]], también ejerció de presbítero en la antigua provincia de Hispania (actualmente el [[Principado de Nueva Castilla]]) que nació dentro de la hoy conocida como Ciudad Capital de [[Florencia]] en honor a él, pero que en su momento era apenas una tierra desierta con chozas. Fue la figura religiosa más importante de la historia de Nueva Castilla, rompiendo en cisma con la Iglesia Católica con los cuales ya llegaban décadas incomunicados, pero la división se empeoró con las reformas teológicas de Florencio y sus seguidores.
+**Florencio de Zamora**, también conocido como **Florencio Gonzalo** fue un erudito, teólogo y el fundador de la [[Iglesia Florencista]] y presbítero de la antigua provincia de Hispania (actualmente el [[Principado de Nueva Castilla]]) que nació dentro de la hoy conocida como Ciudad Capital de [[Florencia]] en honor a él, pero que en su momento era apenas una tierra desierta con chozas. Fue la figura religiosa más importante de la historia de Nueva Castilla, rompiendo en cisma con la Iglesia Católica con los cuales ya llegaban décadas incomunicados, pero la división se empeoró con las reformas teológicas de Florencio y sus seguidores.
 
 Gracias a él, la identidad de los habitantes de Nueva Castilla se redefinió, dejaron de tener aquella expectativa de ser nuevos españoles y pasaron a proclamarse a sí mismos florencianos, y cualquier confusión con el gentilicio oficial designado por el [[Imperio Shi|Imperio]], **«neocastellanos»**, es rechazada tajantemente.
 
@@ -67,7 +67,7 @@ La gente estaba contenta, celebrando, a partir de ese momento, Florencio se conv
 ## Muerte y funeral
 
 > [!warning] Especulación
-> Esta sección tiene información especulativa a partir de la reconstrucción de los hechos consecuentes a este. Se debe mantener discreción si se sigue leyendo esta parte.
+> Esta sección tiene información especulativa a partir de la reconstrucción de los hechos consecuentes a este. Se debe mantener la discreción si se sigue leyendo esta parte.
 
 Después de unos días de haber tenido una cumbre con el Gran Maestro y los patriarcas del Imperio Shi sobre diálogo interreligioso, volvió a la iglesia la tarde del sábado 29 de marzo de 1902 con la intención de celebrar la misa de Pascua al día siguiente. Se sentó a escribir más cartas a familias de Nueva Castilla en tono pastoral, y fue a tirar más leña a la estufa porque estaba extrañamente frío. Estaban en una época seca, pero el clima hace un rato que estaba extraño en las islas. Por el viaje, quedó cansado, no llegó siquiera a la cama que durmió en su sillón para tomar una siesta que nunca quiso que dure tanto. Florencio de Zamora falleció a sus 45 años debido a inhalar humos de la estufa.
 
