@@ -55,6 +55,24 @@ export async function popContentFolder(contentFolder) {
 }
 
 /**
+ * Merge the cached local content into the content folder after pulling.
+ * Existing local files take precedence, while files that exist only in the
+ * pulled repository are preserved.
+ *
+ * @param {string} contentFolder
+ */
+export async function mergeContentFolder(contentFolder) {
+  await fs.promises.mkdir(contentFolder, { recursive: true })
+  await fs.promises.cp(contentCacheFolder, contentFolder, {
+    force: true,
+    recursive: true,
+    verbatimSymlinks: true,
+    preserveTimestamps: true,
+  })
+  await fs.promises.rm(contentCacheFolder, { force: true, recursive: true })
+}
+
+/**
  * Create a directory symlink with Windows fallback.
  *
  * On Windows, creating symlinks requires Developer Mode or admin privileges.

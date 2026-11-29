@@ -23,6 +23,7 @@ import {
   exitIfCancel,
   escapePath,
   gitPull,
+  mergeContentFolder,
   popContentFolder,
   stashContentFolder,
   symlinkOrCopy,
@@ -831,12 +832,12 @@ export async function handleSync(argv) {
         styleText("red", "An error occurred while pulling updates from your repository.") +
           "\nCheck your network connection and git credentials.",
       )
-      await popContentFolder(contentFolder)
+      await mergeContentFolder(contentFolder)
       return
     }
   }
 
-  await popContentFolder(contentFolder)
+  await mergeContentFolder(contentFolder)
   if (argv.push) {
     console.log("Pushing your changes")
     const currentBranch = execSync("git rev-parse --abbrev-ref HEAD").toString().trim()
