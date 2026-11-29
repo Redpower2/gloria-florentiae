@@ -1,7 +1,5 @@
-
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { pathToRoot, joinSegments } from "../util/path"
-import type { FullSlug } from "../util/path"
+import { FilePath, pathToRoot, slugifyFilePath } from "../util/path"
 
 type InfoboxImage = {
   label?: string
@@ -34,7 +32,26 @@ function displayValue(value: unknown): string {
   return JSON.stringify(value)
 }
 
-function imageSource(value: string, slug: FullSlug): string {
+function normalizeImagePath(value: string): string {
+  return value
+    .replace(/\\/g, "/")
+    .replace(/^\.\//, "")
+    .replace(/^\/+/, "")
+    .split("/")
+    .filter((segment) => segment && segment !== ".")
+    .reduce<string[]>((parts, segment) => {
+      if (segment === "..") parts.pop()
+      else parts.push(segment)
+      return parts
+    }, [])
+    .join("/")
+}
+
+function imageSource(
+  value: string,
+  fileData: QuartzComponentProps["fileData"],
+  allFiles: FilePath[],
+): string {
   const trimmed = value.trim()
   const wikiLink = trimmed.match(/^!?\[\[([^\]|]+)(?:\|[^\]]*)?\]\]$/)
   const markdownImage = trimmed.match(/^!?\[[^\]]*\]\(([^)]+)\)$/)
@@ -42,66 +59,96 @@ function imageSource(value: string, slug: FullSlug): string {
 
   if (/^(https?:|data:|blob:)/i.test(source)) return source
 
-  const clean = source.replace(/^\/+/, "").replace(/^\.\//, "")
-  return encodeURI(joinSegments(pathToRoot(slug), clean))
+  let decoded = source
+  try {
+    decoded = decodeURIComponent(source)
+  } catch {
+    // Keep the original path when it contains malformed percent escapes.
+  }
+
+  const rawPath = decoded.replace(/\\/g, "/").replace(/^\/+/, "")
+  const sourcePath = normalizeImagePath(rawPath)
+  const pagePath = normalizeImagePath(fileData.relativePath ?? "")
+  const pageDirectory = pagePath.includes("/") ? pagePath.slice(0, pagePath.lastIndexOf("/")) : ""
+  const hasDirectory = rawPath.includes("/")
+  const isRelativeTraversal = rawPath.startsWith("../") || rawPath.startsWith("./")
+  const localPath = normalizeImagePath(`${pageDirectory}/${rawPath}`)
+  const candidates = allFiles
+    .filter((file) => !file.toLowerCase().endsWith(".md"))
+    .map((file) => normalizeImagePath(file))
+
+  // Obsidian-style resolution: relative to the current note first, then vault root.
+  const preferredPaths = source.startsWith("/")
+    ? [sourcePath]
+    : isRelativeTraversal
+      ? [localPath, sourcePath]
+      : hasDirectory
+        ? [sourcePath, localPath]
+        : [localPath, sourcePath]
+
+  let match = preferredPaths
+    .map((candidate) => candidates.find((file) => file === candidate))
+    .find((candidate): candidate is string => candidate !== undefined)
+
+  // Fall back to a case-insensitive path match, then search the whole vault by filename.
+  if (!match) {
+    const lowerPreferred = preferredPaths.map((candidate) => candidate.toLowerCase())
+    match = candidates.find((file) => lowerPreferred.includes(file.toLowerCase()))
+  }
+  if (!match) {
+    const filename = sourcePath.split("/").pop()?.toLowerCase()
+    const matches = candidates.filter((file) => file.split("/").pop()?.toLowerCase() === filename)
+    match = matches.find((file) => file.startsWith(`${pageDirectory}/`)) ?? matches[0]
+  }
+
+  // Quartz publishes assets using slugifyFilePath; use that exact output path so
+  // case, spaces, and other slug transformations match the generated filename.
+  if (match) {
+    const publishedPath = String(slugifyFilePath(match as FilePath))
+    const encodedPath = publishedPath.split("/").map(encodeURIComponent).join("/")
+    return `${pathToRoot(fileData.slug ?? "index")}${encodedPath}`
+  }
+
+  // Keep explicit site-root paths usable when the asset is outside the content vault.
+  if (source.startsWith("/")) {
+    return `/${sourcePath.split("/").map(encodeURIComponent).join("/")}`
+  }
+  return `${pathToRoot(fileData.slug ?? "index")}${sourcePath.split("/").map(encodeURIComponent).join("/")}`
 }
 
-const Infobox: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
+const Infobox: QuartzComponent = ({ fileData, ctx }: QuartzComponentProps) => {
   const raw = fileData.frontmatter?.infobox
   if (!isRecord(raw)) return null
 
   const data = raw as InfoboxData
   const title = data.title ?? displayValue(fileData.frontmatter?.title)
-
   const images: InfoboxImage[] = Array.isArray(data.images)
-    ? data.images.filter(
-        (entry): entry is InfoboxImage =>
-          isRecord(entry) && typeof entry.image === "string",
-      )
+    ? data.images.filter((entry): entry is InfoboxImage => isRecord(entry) && typeof entry.image === "string")
     : typeof data.image === "string"
       ? [{ image: data.image, caption: data.caption }]
       : []
-
   const tags = Array.isArray(data.tags)
     ? data.tags.map(displayValue).filter(Boolean)
     : Array.isArray(fileData.frontmatter?.tags)
       ? fileData.frontmatter.tags.map(displayValue).filter(Boolean)
       : []
 
-  const slug = (fileData.slug ?? "index") as FullSlug
-
   return (
     <aside class="gf-infobox-panel" aria-label={`Infobox${title ? `: ${title}` : ""}`}>
       <div class="gf-infobox-card">
-        {data.supertitle && (
-          <div class="gf-infobox-supertitle">{data.supertitle}</div>
-        )}
-
+        {data.supertitle && <div class="gf-infobox-supertitle">{data.supertitle}</div>}
         {title && <div class="gf-infobox-title">{title}</div>}
-
-        {data.subtitle && (
-          <div class="gf-infobox-subtitle">{data.subtitle}</div>
-        )}
+        {data.subtitle && <div class="gf-infobox-subtitle">{data.subtitle}</div>}
 
         {images.map((entry, index) => (
           <figure class="gf-infobox-image" key={`${entry.image}-${index}`}>
             <img
-              src={imageSource(entry.image!, slug)}
+              src={imageSource(entry.image!, fileData, ctx.allFiles)}
               alt={entry.caption || entry.label || title}
               loading="lazy"
             />
-
-            {entry.caption && (
-              <figcaption class="gf-infobox-caption">
-                {entry.caption}
-              </figcaption>
-            )}
-
-            {!entry.caption && entry.label && (
-              <figcaption class="gf-infobox-caption">
-                {entry.label}
-              </figcaption>
-            )}
+            {entry.caption && <figcaption class="gf-infobox-caption">{entry.caption}</figcaption>}
+            {!entry.caption && entry.label && <figcaption class="gf-infobox-caption">{entry.label}</figcaption>}
           </figure>
         ))}
 
@@ -109,24 +156,15 @@ const Infobox: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
           <div class="gf-infobox-fields">
             {data.fields.map((field, index) => {
               if (!isRecord(field)) return null
-
               if (typeof field.section === "string") {
-                return (
-                  <div class="gf-infobox-section" key={`section-${index}`}>
-                    {field.section}
-                  </div>
-                )
+                return <div class="gf-infobox-section" key={`section-${index}`}>{field.section}</div>
               }
-
               const entries = Object.entries(field)
               if (entries.length === 0) return null
-
               return entries.map(([label, value]) => (
                 <div class="gf-infobox-row" key={`${index}-${label}`}>
                   <div class="gf-infobox-label">{label}</div>
-                  <div class="gf-infobox-value">
-                    {displayValue(value)}
-                  </div>
+                  <div class="gf-infobox-value">{displayValue(value)}</div>
                 </div>
               ))
             })}
@@ -135,11 +173,7 @@ const Infobox: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
 
         {data.showTags && tags.length > 0 && (
           <div class="gf-infobox-tags">
-            {tags.map((tag) => (
-              <span class="gf-infobox-tag" key={tag}>
-                {tag}
-              </span>
-            ))}
+            {tags.map((tag) => <span class="gf-infobox-tag" key={tag}>{tag}</span>)}
           </div>
         )}
       </div>
