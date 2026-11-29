@@ -1,5 +1,5 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { FilePath, pathToRoot, slugifyFilePath } from "../util/path"
+import { FilePath, joinSegments, pathToRoot, slugifyFilePath } from "../util/path"
 
 type InfoboxImage = {
   label?: string
@@ -103,17 +103,25 @@ function imageSource(
 
   // Quartz publishes assets using slugifyFilePath; use that exact output path so
   // case, spaces, and other slug transformations match the generated filename.
-  if (match) {
-    const publishedPath = String(slugifyFilePath(match as FilePath))
-    const encodedPath = publishedPath.split("/").map(encodeURIComponent).join("/")
-    return `${pathToRoot(fileData.slug ?? "index")}${encodedPath}`
-  }
+if (source.startsWith("/")) {
+  return `/${sourcePath.split("/").map(encodeURIComponent).join("/")}`
+}
 
-  // Keep explicit site-root paths usable when the asset is outside the content vault.
-  if (source.startsWith("/")) {
-    return `/${sourcePath.split("/").map(encodeURIComponent).join("/")}`
-  }
-  return `${pathToRoot(fileData.slug ?? "index")}${sourcePath.split("/").map(encodeURIComponent).join("/")}`
+if (match) {
+  const publishedPath = String(slugifyFilePath(match as FilePath))
+  const encodedPath = publishedPath
+    .split("/")
+    .map(encodeURIComponent)
+    .join("/")
+
+  const root = pathToRoot(fileData.slug ?? "index")
+  return `${root.endsWith("/") ? root : `${root}/`}${encodedPath}`
+}
+
+return joinSegments(
+  pathToRoot(fileData.slug ?? "index"),
+  sourcePath.split("/").map(encodeURIComponent).join("/")
+)
 }
 
 const Infobox: QuartzComponent = ({ fileData, ctx }: QuartzComponentProps) => {
