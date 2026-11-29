@@ -1,5 +1,7 @@
+
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { pathToRoot } from "../util/path"
+import { pathToRoot, joinSegments } from "../util/path"
+import type { FullSlug } from "../util/path"
 
 type InfoboxImage = {
   label?: string
@@ -32,7 +34,7 @@ function displayValue(value: unknown): string {
   return JSON.stringify(value)
 }
 
-function imageSource(value: string, slug: string): string {
+function imageSource(value: string, slug: FullSlug): string {
   const trimmed = value.trim()
   const wikiLink = trimmed.match(/^!?\[\[([^\]|]+)(?:\|[^\]]*)?\]\]$/)
   const markdownImage = trimmed.match(/^!?\[[^\]]*\]\(([^)]+)\)$/)
@@ -40,10 +42,8 @@ function imageSource(value: string, slug: string): string {
 
   if (/^(https?:|data:|blob:)/i.test(source)) return source
 
-  // Obsidian resolves vault-relative image paths. Quartz copies content assets
-  // preserving their path under content/, so resolve these from the site root.
   const clean = source.replace(/^\/+/, "").replace(/^\.\//, "")
-  return encodeURI(`${pathToRoot(slug)}${clean}`)
+  return encodeURI(joinSegments(pathToRoot(slug), clean))
 }
 
 const Infobox: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
@@ -52,33 +52,56 @@ const Infobox: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
 
   const data = raw as InfoboxData
   const title = data.title ?? displayValue(fileData.frontmatter?.title)
+
   const images: InfoboxImage[] = Array.isArray(data.images)
-    ? data.images.filter((entry): entry is InfoboxImage => isRecord(entry) && typeof entry.image === "string")
+    ? data.images.filter(
+        (entry): entry is InfoboxImage =>
+          isRecord(entry) && typeof entry.image === "string",
+      )
     : typeof data.image === "string"
       ? [{ image: data.image, caption: data.caption }]
       : []
+
   const tags = Array.isArray(data.tags)
     ? data.tags.map(displayValue).filter(Boolean)
     : Array.isArray(fileData.frontmatter?.tags)
       ? fileData.frontmatter.tags.map(displayValue).filter(Boolean)
       : []
 
+  const slug = (fileData.slug ?? "index") as FullSlug
+
   return (
     <aside class="gf-infobox-panel" aria-label={`Infobox${title ? `: ${title}` : ""}`}>
       <div class="gf-infobox-card">
-        {data.supertitle && <div class="gf-infobox-supertitle">{data.supertitle}</div>}
+        {data.supertitle && (
+          <div class="gf-infobox-supertitle">{data.supertitle}</div>
+        )}
+
         {title && <div class="gf-infobox-title">{title}</div>}
-        {data.subtitle && <div class="gf-infobox-subtitle">{data.subtitle}</div>}
+
+        {data.subtitle && (
+          <div class="gf-infobox-subtitle">{data.subtitle}</div>
+        )}
 
         {images.map((entry, index) => (
           <figure class="gf-infobox-image" key={`${entry.image}-${index}`}>
             <img
-              src={imageSource(entry.image!, fileData.slug ?? "index")}
+              src={imageSource(entry.image!, slug)}
               alt={entry.caption || entry.label || title}
               loading="lazy"
             />
-            {entry.caption && <figcaption class="gf-infobox-caption">{entry.caption}</figcaption>}
-            {!entry.caption && entry.label && <figcaption class="gf-infobox-caption">{entry.label}</figcaption>}
+
+            {entry.caption && (
+              <figcaption class="gf-infobox-caption">
+                {entry.caption}
+              </figcaption>
+            )}
+
+            {!entry.caption && entry.label && (
+              <figcaption class="gf-infobox-caption">
+                {entry.label}
+              </figcaption>
+            )}
           </figure>
         ))}
 
@@ -86,15 +109,24 @@ const Infobox: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
           <div class="gf-infobox-fields">
             {data.fields.map((field, index) => {
               if (!isRecord(field)) return null
+
               if (typeof field.section === "string") {
-                return <div class="gf-infobox-section" key={`section-${index}`}>{field.section}</div>
+                return (
+                  <div class="gf-infobox-section" key={`section-${index}`}>
+                    {field.section}
+                  </div>
+                )
               }
+
               const entries = Object.entries(field)
               if (entries.length === 0) return null
+
               return entries.map(([label, value]) => (
                 <div class="gf-infobox-row" key={`${index}-${label}`}>
                   <div class="gf-infobox-label">{label}</div>
-                  <div class="gf-infobox-value">{displayValue(value)}</div>
+                  <div class="gf-infobox-value">
+                    {displayValue(value)}
+                  </div>
                 </div>
               ))
             })}
@@ -103,7 +135,11 @@ const Infobox: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
 
         {data.showTags && tags.length > 0 && (
           <div class="gf-infobox-tags">
-            {tags.map((tag) => <span class="gf-infobox-tag" key={tag}>{tag}</span>)}
+            {tags.map((tag) => (
+              <span class="gf-infobox-tag" key={tag}>
+                {tag}
+              </span>
+            ))}
           </div>
         )}
       </div>
