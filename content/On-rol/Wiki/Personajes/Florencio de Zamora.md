@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-29T11:41:43.112Z
-modified: 2026-12-01T02:20:21.513Z
-published: 2026-12-01T02:20:21.513Z
+modified: 2026-12-01T02:36:45.647Z
+published: 2026-12-01T02:36:45.647Z
 infobox:
   title: Florencio de Zamora
   fields:
@@ -80,4 +80,4 @@ Su muerte conmocionó al principado, pues era exaltado hasta más que el prínci
 La [[Excomuniones entre la Iglesia Catolica y la Iglesia Florencista|separación de la Iglesia Florencista de la comunión de la Iglesia Católica]] comenzó en 1926, cuando consideraban que las extorsiones del Papa que estaba a miles de km ya no podían afectarles, ya que el mismo Florencio se plantó contra el Hijo del Cielo y salió victorioso, siendo una de las imágenes más poderosas de la iglesia, llamándose la iglesia más grande de Nueva Castilla "Catedral de la Victoria".
 
 Sin embargo, la doctrina no se cerró hasta 1963, con el concilio de Changming, con el Emperador como mediador resolviendo disputas sobre la interpretación de las cartas de Florencio que habían generado conflicto entre los [[Concordistas|concordistas]] y los [[Ortodoxos|ortodoxos]].
-La identidad florenciana en oposición a la neocastellana es un movimiento que surgió apenas hace unas décadas, pues consideran que Nueva Castilla ya no describe a la sociedad que había dejado atrás España para fundar una de las provincias más importantes del Imperio, con su eje en Jesucristo y como ventana Florencio de Zamora. Ellos veían un declive de la legitimidad Shi establecida por el imperio por la incapacidad del Emperador Shi de tener un hijo varón, considerando que Dios había cerrado ese ciclo con los Tianshi para dar paso a una nueva Dinastía. Sumado a las tensiones de la [[Guerra Civil Shi]] y la independencia monetaria derivada del [[Edicto de Florencia III|decretazo]] del Príncipe Jorge I, los florencianos no han terminado de descartar el gentilicio anterior, pues preocupan a la Iglesia de que haya un resurgimiento ortodoxo (los cuales ellos consideran herejes a día de hoy) que diga que el Emperador no es una figura cósmica compatible con la doctrina de la Iglesia, si no un tirano idolatra. Pero ya el uso cotidiano es imposible de ignorar.
+La identidad florenciana en oposición a la neocastellana es un movimiento que surgió apenas hace unas décadas, pues consideran que Nueva Castilla ya no describe a la sociedad que había dejado atrás España para fundar una de las provincias más importantes del Imperio, con su eje en Jesucristo y como ventana Florencio de Zamora. Ellos veían un declive de la estabilidad Shi mantenida por el imperio por la incapacidad del Emperador Shi de tener un hijo varón, considerando que Dios había cerrado ese ciclo con los Tianshi para dar paso a una nueva Dinastía. Sumado a las tensiones de la [[Guerra Civil Shi]] y la independencia monetaria derivada del [[Edicto de Florencia III|decretazo]] del Príncipe Jorge I, los florencianos no han terminado de descartar el gentilicio anterior, pues preocupan a la Iglesia de que haya un resurgimiento ortodoxo (los cuales ellos consideran herejes a día de hoy) que diga que el Emperador no es una figura cósmica compatible con la doctrina de la Iglesia, si no un tirano idolatra. Pero ya el uso cotidiano es imposible de ignorar.
