@@ -1,15 +1,15 @@
 ---
 publish: true
 created: 2026-11-29T11:41:43.112Z
-modified: 2026-11-29T12:12:05.154Z
-published: 2026-11-29T12:12:05.154Z
+modified: 2026-12-01T02:18:43.604Z
+published: 2026-12-01T02:18:43.604Z
 infobox:
   title: Florencio de Zamora
   fields:
     - section: Información Personal
     - Género: Masculino
     - Nacimiento: 7 de diciembre de 1856
-    - Clan: Casa de Zamora
+    - Clan: Familia Gonzalo
     - Estado: Muerto
   images:
     - label: ""
@@ -19,7 +19,7 @@ infobox:
   supertitle: Padre de Hispania
 ---
 
-**Florencio de Zamora**, también conocido como **Florencio Gonzalo** fue un erudito, teólogo y el fundador de la [[Iglesia Florencista]], ejerció de presbítero en la antigua provincia de Hispania (actualmente el [[Principado de Nueva Castilla]]) que nació dentro de la hoy conocida como Ciudad Capital de [[Florencia]] en honor a él, pero que en su momento era apenas una tierra desierta con chozas. Fue la figura religiosa más importante de la historia de Nueva Castilla, rompiendo en cisma con la Iglesia Católica con los cuales ya llegaban décadas incomunicados, pero la división se empeoró con las reformas teológicas de Florencio y sus seguidores.
+**Florencio Gonzalo**, también conocido como **Florencio de Zamora** fue un erudito, teólogo y el fundador de la [[Iglesia Florencista]], ejerció de presbítero en la antigua provincia de Hispania (actualmente el [[Principado de Nueva Castilla]]) que nació dentro de la hoy conocida como Ciudad Capital de [[Florencia]] en honor a él, pero que en su momento era apenas una tierra desierta con chozas. Fue la figura religiosa más importante de la historia de Nueva Castilla, rompiendo en cisma con la Iglesia Católica con los cuales ya llegaban décadas incomunicados, pero la división se empeoró con las reformas teológicas de Florencio y sus seguidores.
 
 Gracias a él, la identidad de los habitantes de Nueva Castilla se redefinió, dejaron de tener aquella expectativa de ser nuevos españoles y pasaron a proclamarse a sí mismos florencianos, y cualquier confusión con el gentilicio oficial designado por el [[Imperio Shi|Imperio]], **«neocastellanos»**, es rechazada tajantemente.
 
@@ -62,7 +62,7 @@ Fue una audiencia prolongada fuera de lo normal, el traductor no daba más, esta
 
 Para cuando vuelve a su tierra, nota que la guarnición que había sido ordenada previamente fue removida. La gente estaba aturdida por los cambios tan repentinos entre aquellas semanas, no entendían que estaba pasando. El príncipe también se fue sin decir una palabra, y Florencio fue el encargado de dar las noticias sobre la decisión de Zhen III, inaugurando el concurso dentro de la iglesia después de la misa de la anunciación, quedando como el primer Príncipe Shi [[Aquiles de Borbon-Hispania|Aquiles]], de la casa Borbón-Hispania, seleccionado por su continuidad con la Casa Borbón europea.
 
-La gente estaba contenta, celebrando, a partir de ese momento, Florencio se convirtió en el héroe de su gente, llegando a llenar la función del anterior sacerdote que siguió trabajando junto a él pero reconocía que no podía hacer nada respecto a esto.
+La gente estaba contenta, celebrando, a partir de ese momento, Florencio se convirtió en el héroe de su gente, llegando a llenar la función del anterior sacerdote que siguió trabajando junto a él pero reconocía que no podía hacer nada respecto a esto. La gente lo apodó "Florencio de Zamora" en inspiración del caballero del cuento español, "El cornudo" debido a su valentía comparable con la del personaje creado por Andrés Rodrigo
 
 ## Muerte y funeral
 
@@ -75,5 +75,9 @@ La gente quedó devastada ante el hecho, no tardaron en acusar a la autoridad Sh
 
 ## Legado
 
-> [!info] Sección en construcción
-> Esta sección no está terminada. Vuelve a consultarla más tarde.
+Su muerte conmocionó al principado, pues era exaltado hasta más que el príncipe por sus obras en vida. A su memoria, los neocastellanos bautizaron a la ciudad como Florencia, teniéndolo como santo patrono de la ciudad a partir de 1912 con su canonización por los múltiples milagros verificados por la Iglesia Florencista, que es redundante decir, lleva claramente su nombre por él y la doctrina enseñada en Nueva Castilla fundamentada sobre sus escritos.
+
+La [[Excomuniones entre la Iglesia Catolica y la Iglesia Florencista|separación de la Iglesia Florencista de la comunión de la Iglesia Católica]] comenzó en 1926, cuando consideraban que las extorsiones del Papa que estaba a miles de km ya no podían afectarles, ya que el mismo Florencio se plantó contra el Hijo del Cielo y salió victorioso, siendo una de las imágenes más poderosas de la iglesia, llamándose la iglesia más grande de Nueva Castilla "Catedral de la Victoria".
+
+Sin embargo, la doctrina no se cerró hasta 1963, con el concilio de Changming, con el Emperador como mediador resolviendo disputas sobre la interpretación de las cartas de Florencio que habían generado conflicto entre los concordistas y los ortodoxos.
+La identidad florenciana en oposición a la neocastellana es un movimiento que surgió apenas hace unas décadas, pues consideran que Nueva Castilla ya no describe a la sociedad que había dejado atrás España para fundar una de las provincias más importantes del Imperio, con su eje en Jesucristo y como ventana Florencio de Zamora. Ellos veían un declive de la legitimidad Shi establecida por el imperio por la incapacidad del Emperador Shi de tener un hijo varón, considerando que Dios había cerrado ese ciclo con los Tianshi para dar paso a una nueva Dinastía. Sumado a las tensiones de la [[Guerra Civil Shi]] y la independencia monetaria derivada del [[Edicto de Florencia III|decretazo]] del Príncipe Jorge I, los florencianos no han terminado de descartar el gentilicio anterior, pues preocupan a la Iglesia de que haya un resurgimiento ortodoxo (los cuales ellos consideran herejes a día de hoy) que diga que el Emperador no es una figura cósmica compatible con la doctrina de la Iglesia, si no un tirano idolatra. Pero ya el uso cotidiano es imposible de ignorar.
