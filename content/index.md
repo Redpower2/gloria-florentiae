@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-29T11:55:04.666Z
-modified: 2026-11-29T11:56:38.732Z
-published: 2026-11-29T11:56:38.732Z
+modified: 2026-12-02T23:02:07.467Z
+published: 2026-12-02T23:02:07.467Z
 ---
 
 # Off-Rol
@@ -12,8 +12,13 @@ published: 2026-11-29T11:56:38.732Z
 # On-Rol
 
 - Wiki
+  - Clanes
+    - [[Casa Borbon-Hispania]]
   - Eventos
     - [[Amistad Sino-Hispana]]
+    - [[Edicto de Florencia III]]
+    - [[Excomuniones entre la Iglesia Catolica y la Iglesia Florencista]]
+    - [[Guerra Civil Shi]]
   - Geografia
     - [[Florencia]]
     - [[Islas Manya]]
@@ -31,3 +36,6 @@ published: 2026-11-29T11:56:38.732Z
     - [[Shi Caoxing]]
     - [[Shi Zhen I]]
     - [[Shi Zhen III]]
+  - Teología
+    - [[Concordistas]]
+    - [[Ortodoxos]]
