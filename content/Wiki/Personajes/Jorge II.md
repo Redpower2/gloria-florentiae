@@ -1,15 +1,15 @@
 ---
 publish: true
 created: 2026-11-25T19:53:35.875Z
-modified: 2026-12-02T22:48:38.710Z
-published: 2026-12-02T22:48:38.710Z
+modified: 2026-12-03T02:24:41.857Z
+published: 2026-12-03T02:24:41.857Z
 infobox:
   title: Jorge II
   fields:
     - section: Información Personal
     - Género: Masculino
     - Nacimiento: 27 de septiembre de 1986
-    - Clan: "[[Casa Borbon-Hispania]]"
+    - Clan: Casa Borbon-Hispania
     - Estado: Vivo
   supertitle: Príncipe de Nueva Castilla
   images:
