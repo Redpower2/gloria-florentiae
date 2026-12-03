@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-12-03T13:27:37.609Z
-modified: 2026-12-03T22:53:04.635Z
-published: 2026-12-03T22:53:04.635Z
+modified: 2026-12-03T23:06:01.823Z
+published: 2026-12-03T23:06:01.823Z
 infobox:
   title: Crisis Sucesoria Shi
   fields:
@@ -64,3 +64,7 @@ Las hermanas, sin embargo, no pudieron disfrutar mucho de su victoria por el rep
 Muchos de los lealistas tuvieron que dar testimonio de todo el plan del Gran Maestro buscando una absolución imperial que se dió gracias al [[Edicto de Changming XXIV]], el cuál ayudó a la estabilidad general buscando una restauración del orden anterior y consensos sobre lo que significa ser Hijo del Cielo.
 
 # Consecuencias
+
+No pocos rechazaron las resoluciones a las que se llegaron al final del conflicto, y rápidamente comenzaron a surgir movimientos que se llamaron académicamente los "Shi Negros". Gente que reclamaba genealogía directa con el Emperador Changming, con Zhen, con quién se te ocurra. Y podía ser verdad, pero con la teología anterior se asumía de que no tenían ningún tipo de validez en su reclamo porque lo normal es que fuese al hermano o al primogénito, nunca se vio que el nieto, hijo de la hija del Emperador fuese Emperador. Y llevó a sublevaciones y escaramuzas constantes en la primera década de la crisis sucesoria Shi. Se empezó a presionar económicamente a las provincias y al [[Principado de Nueva Castilla]] para modificar sus contratos feudales y que paguen más impuestos para reparar el daño económico que estaban causando esos movimientos en el Imperio. Esto llevó a más tensiones, disturbios, intentos de asesinato y la [[Edicto de Florencia III|independencia económica del Principado de Nueva Castilla]], quienes hicieron reformas para levantar prohibiciones del Imperio, creando un nuevo Banco Central y emitiendo una moneda nueva: El Borbón. Casi desencadena una guerra entre el Principado y el Imperio, y a día de hoy mantienen esa relación tensa de vasallaje porque el Imperio no cree conveniente una operación militar contra el Principado y el Principado no cree poder defenderse apropiadamente ante una invasión.
+
+A día de hoy, se puede decir que el descontento popular bajó, pero dejó marcas al Imperio que a día de hoy sigue pagando.
