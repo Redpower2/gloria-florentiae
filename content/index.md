@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-11-29T11:55:04.666Z
-modified: 2026-12-02T23:47:07.937Z
-published: 2026-12-02T23:47:07.937Z
+modified: 2026-12-03T23:43:16.036Z
+published: 2026-12-03T23:43:16.036Z
 ---
 
 # Off-Rol
@@ -18,7 +18,6 @@ published: 2026-12-02T23:47:07.937Z
     - [[Amistad Sino-Hispana]]
     - [[Edicto de Florencia III]]
     - [[Excomuniones entre la Iglesia Catolica y la Iglesia Florencista]]
-    - [[Crisis Sucesoria Shi]]
   - Geografia
     - [[Florencia]]
     - [[Islas Manya]]
