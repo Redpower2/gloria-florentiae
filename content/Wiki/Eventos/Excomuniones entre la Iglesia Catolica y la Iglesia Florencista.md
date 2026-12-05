@@ -1,8 +1,8 @@
 ---
 publish: true
 created: 2026-12-01T02:09:08.749Z
-modified: 2026-12-01T02:10:06.166Z
-published: 2026-12-01T02:10:06.166Z
+modified: 2026-12-05T01:34:17.000Z
+published: 2026-12-05T01:34:17.000Z
 ---
 
 > [!warning] Artículo inexistente
