@@ -1,8 +1,8 @@
 ---
 publish: true
-created: 2026-08-07T12:08:07.467Z
-modified: 2026-12-03T04:43:11.923Z
-published: 2026-12-03T04:43:11.923Z
+created: 2026-12-05T19:13:08.063Z
+modified: 2026-12-08T15:05:51.298Z
+published: 2026-12-08T15:05:51.298Z
 ---
 
 [[Notas del proyecto|> Notas del proyecto <]]
@@ -656,14 +656,7 @@ Así que cualquier cambio en la política, la inflación, te golpea a vos direct
   - [x] Consumo > Clanes ✅ 2026-11-25
   - [x] Arte marcial>Maestros ✅ 2026-11-25
 - [ ] Reforma de Dado
-- [ ] Tecnicas
-  - [ ] tecnica1: volver a tirar el dado
-  - [ ] tecnica2: cambiar un dado malo a su contraparte buena
-  - [ ] tecnica3: se tiran 3 dados y el rival tiene que ganarle minimo a 2
-  - [ ] tecnica4: saber que dado le va a tocar al otro
-  - [ ] tecnica5: robarle un dado bueno al otro y guardarlo para despues
-  - [ ] tecnica6: ceguera, no podes ver el mensaje tu adversario
-  - [ ] tecnica7: tecnica de tirador, para acertar mas tiros
+- \[ ]
 - [ ] Items de drogas
   - [ ] sistema de resaca O abstinencia, no los 2
   - [ ] sistema de sobredosis
